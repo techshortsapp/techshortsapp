@@ -1,264 +1,170 @@
-> [!Note]  
-> This repo is not the official repo of TechShortsApp. To avoid exposing the business logic, ranking algorithm, probabilistic mathematical calculation, both frontend and backend has been made private. This repo contains the public interface of TechShortsApp.
-
-# TechShortsApp
-
-> A credibility-first short-form learning platform for technical education.
-
-TechShortsApp is an experimental research platform exploring a simple question:
-
-**Can short educational videos be ranked using evidence of learning rather than popularity?**
-
+[!Note]
+This repo is not the official repo of TechShortsApp. To avoid exposing the business logic, ranking algorithm, and probabilistic mathematical calculation, both frontend and backend have been made private. This repo contains the public interface of TechShortsApp.
+TechShortsApp
+A credibility-first short-form learning platform for technical education.
+>
+We will never compete for your attention.
+We will compete to make your attention worthwhile.
+TechShortsApp is an experimental, invite-only research platform exploring a simple question:
+Can short educational videos be ranked using evidence of usefulness rather than popularity?
 Most short-video platforms optimize for engagement metrics such as views, likes, comments, and watch time. While these signals measure attention, they do not necessarily measure usefulness, credibility, or learning.
-
 TechShortsApp investigates an alternative approach:
+Treat user interactions as uncertain evidence and continuously update confidence in content quality.
+Short technical videos, ranked by evidence of usefulness — not virality.
 
-> Treat user interactions as uncertain evidence and continuously update confidence in content quality.
-
----
-
-## Why TechShortsApp?
-
+Why TechShortsApp?
 Technical learners often consume educational content through short videos.
-
 However, popularity is not the same as educational value.
-
 A video may receive:
-
-* Millions of views
-* High watch time
-* Strong engagement
-
+Millions of views
+High watch time
+Strong engagement
 while still being incomplete, misleading, or unhelpful.
+TechShortsApp explores whether ranking systems can be designed around confidence, evidence, and uncertainty instead of pure engagement.
+Technical content should not rise merely because it attracts attention.
 
-TechShortsApp explores whether ranking systems can be designed around **confidence**, **evidence**, and **learning signals** instead of pure engagement.
-
----
-
-## Core Research Question
-
-**How should behavioral signals contribute to confidence in educational content quality under uncertainty?**
-
+Core Research Question
+How should behavioral signals contribute to confidence in educational content quality under uncertainty?
 The project investigates:
+Which signals are meaningful evidence
+How much weight each signal should contribute
+How signal meaning changes depending on context
+How confidence should evolve as evidence accumulates
+The ranking model is experimental and has not been empirically validated. Weights and decay assumptions are policy hypotheses, not established findings. Exact algorithm parameters are not publicly documented: the platform shows evidence and confidence states, not the real algorithm.
 
-* Which signals are meaningful evidence
-* How much weight each signal should contribute
-* How signal meaning changes depending on context
-* How confidence should evolve as evidence accumulates
-
----
-
-## Platform Features
-
-### Short Technical Videos
-
-Upload and discover technical content in areas such as:
-
-* Software Engineering
-* Artificial Intelligence
-* Data Science
-* Cloud & DevOps
-* Cybersecurity
-* Robotics & Automation
-* Engineering Mathematics
-* Systems & Infrastructure
-* Hardware & Electronics
-
----
-
-### Credibility-Oriented Ranking
-
-Instead of relying solely on popularity, TechShortsApp evaluates multiple evidence signals.
-
-Current signals include:
-
-#### Implicit Signals
-
-* Watch Ratio
-* Replay
-
-#### Explicit Signals
-
-* Bookmark
-* Helpful
-* Follow
-
+Platform Features
+Short Technical Videos
+Technical educational content only, across 15 domains, maximum 180 seconds per video. Areas include:
+Software Engineering
+Artificial Intelligence
+Data Science
+Cloud & DevOps
+Cybersecurity
+Robotics & Automation
+Engineering Mathematics
+Systems & Infrastructure
+Hardware & Electronics
+Registration is invite-only, with email-bound single-use invite codes. Request an invitation: gotechshortsapp@gmail.com
+Credibility-Oriented Ranking
+Instead of relying solely on popularity, TechShortsApp estimates confidence from behavioral evidence. It does not claim to measure truth directly, and it does not present confidence intervals. Users see High / Low / Uncertain confidence states and an Evidence Report showing support, stability, uncertainty, and evidence units.
+Behavioral evidence in the credibility estimate includes:
+Unique watched coverage (seeking alone does not count as watched coverage)
+Replay
+Bookmarks
+Explicit feedback — Helpful, Follow, Like, and Dislike — carries no weight in the credibility posterior. Helpful is gated by real unique watched coverage, validated server-side, so marking a video helpful requires actually watching it.
 Each signal represents a different type of evidence and carries different levels of uncertainty.
+Three Discovery Feeds
+For You
+Videos from domains you have interacted with, ordered by behavioral evidence. New users see emerging videos until the system learns their domains.
+Most Trusted
+High-confidence videos only, based on accumulated evidence. This feed can be empty. Most Trusted remains empty when no video qualifies — the platform will not fake certainty to fill a feed.
+New & Emerging
+Uncertain and recently uploaded content that has not yet accumulated sufficient evidence.
+QuickPlay, Search, and Posts
+QuickPlay shows videos you have not watched already, and it ends: reaching FEED COMPLETE means you are caught up.
+Search covers title, description, domain, and creator, with honest empty results when nothing matches.
+Posts support threaded discussions.
+Public profiles intentionally do not show follower, following, video, or post counts.
 
----
-
-### Three Discovery Feeds
-
-#### For You
-
-Personalized content feed based on user interactions.
-
-#### Most Trusted
-
-Videos with the strongest confidence based on accumulated evidence.
-
-#### New & Emerging
-
-Recently uploaded content that has not yet accumulated sufficient evidence.
-
----
-
-## Current Research Model
-
+Current Research Model
 The ranking system is built around three components:
-
-### 1. Estimated Quality
-
+1. Estimated Quality
 Evidence accumulated from user interactions.
-
-### 2. Confidence
-
+2. Confidence
 How certain the system is about that estimate.
+More independent evidence generally increases confidence. Support can be high while confidence remains Uncertain — for example, when evidence comes from only one independent contributor, the system refuses to call it high-confidence yet.
+3. Freshness
+Information becomes stale over time, and different technical domains decay at different rates. Exact decay parameters are not publicly documented.
+Uncertainty is shown, not hidden.
 
-More evidence generally increases confidence.
+Platform Commitment (V2.5.3)
+We will never compete for your attention.
+We will compete to make your attention worthwhile.
+Respect for attention. Increasing time spent is insufficient justification for a feature.
+Respect for agency. Learners retain control over what they explore, when they continue, and when they leave.
+Evidence of usefulness. Content discovery considers available evidence and its limitations.
+Honest measurement. Engagement metrics are never presented as proof of understanding or learning.
+Accountability. Future product decisions remain open to evaluation against this commitment, including decisions that improve growth or revenue.
+A learner who finds what they need, understands it, and leaves after three minutes may represent a greater success than one who spends three hours scrolling.
 
-### 3. Freshness
-
-Information becomes stale over time.
-
-Different technical domains decay at different rates.
-
-Examples:
-
-| Domain                  | Half-Life |
-| ----------------------- | --------- |
-| Cybersecurity           | 7 Days    |
-| Artificial Intelligence | 14 Days   |
-| Data Science            | 21 Days   |
-| Software Engineering    | 30 Days   |
-| Robotics & Automation   | 45 Days   |
-| Engineering Mathematics | 365 Days  |
-
----
-
-## Research Papers
-
+Research Papers
 The platform serves as a living research project.
-
-### Paper 1
-
-**Engagement Is Not Evidence**
-
+Paper 1
+Engagement Is Not Evidence
 Investigates why common engagement metrics should not automatically be treated as indicators of content quality.
-
-### Paper 2
-
-**How Much Credibility Should Each Signal Contribute?**
-
+Paper 2
+How Much Credibility Should Each Signal Contribute?
 Explores weighting behavioral signals under uncertainty.
-
-### Paper 3 (In Progress)
-
-**Contextual Interpretation of Behavioral Signals**
-
+Paper 3 (In Progress)
+Contextual Interpretation of Behavioral Signals
 Studies how context changes the meaning of user interactions.
+Evidence of Learning (EoL v1.1)
+Learning is a latent variable. We cannot observe it directly. We infer it from observable evidence, and those inferences carry uncertainty. Founder note: Rethinking Evidence of Learning
 
----
+Technology Stack
+Frontend
+Next.js
+React
+Tailwind CSS
+Backend
+Node.js
+Express.js
+Database
+MongoDB
+Authentication
+Firebase Authentication
+Storage
+Cloudflare R2
+Deployment
+Vercel
+Linode
 
-## Technology Stack
-
-### Frontend
-
-* Next.js
-* React
-* Tailwind CSS
-
-### Backend
-
-* Node.js
-* Express.js
-
-### Database
-
-* MongoDB
-
-### Authentication
-
-* Firebase Authentication
-
-### Storage
-
-* Cloudflare R2
-
-### Deployment
-
-* Vercel
-* Linode
-
----
-
-## Current Status
-
-### Version 2.3.0
-
+Current Status
+Version 2.5.3 — Platform Commitment (December 29, 2026)
+Formalized the Platform Commitment on the app About page and documentation homepage. No changes to the credibility model, ranking algorithms, or historical evidence.
+Recent releases:
+V2.5.2 — Differentiated feeds (Most Trusted High-only, New & Emerging Uncertain/recent, For You domain-eligible with cold-start fallback), server-validated Helpful coverage gate, search, landing/invite CTA, privacy analytics disclosure.
+V2.5.1 — Security, privacy, and reliability hardening; QA role excluded from learning evidence and analytics; single backend source of truth for confidence classification; Posts redesign with threaded discussions.
+V2.5.0 — Measurement reliability: unique watched coverage from played intervals, replay as re-entry during playback, idempotent evidence delivery.
 Implemented:
-
-* Watch Ratio
-* Replay
-* Bookmark
-* Helpful
-* Follow
-* Confidence-Based Ranking
-* Domain-Aware Time Decay
-* Moderation System
-* Creator Profiles
-* Video Upload System
-* Documentation Portal
-
+Unique watched coverage, replay, and bookmark evidence
+Helpful gate by server-validated unique watched coverage (Helpful/Follow/Like/Dislike carry no posterior weight)
+Confidence-based ranking with High / Low / Uncertain states and Evidence Reports
+Domain-aware time decay
+Three differentiated discovery feeds, QuickPlay, and search
+Invite-only registration with email-bound single-use codes
+Moderation, creator profiles, video upload, posts with threaded discussions
+Documentation portal
+Not yet available: in-app captions, in-app content reporting, formal appeals process, external developer API. Analytics (PostHog and Google Analytics) are disclosed on the app privacy page.
 Current focus:
+Signal weighting research
+Context-aware signal interpretation
+Explainable ranking
+Cold-start credibility models
+Whether visible uncertainty makes attention worthwhile — tested in public, with founding users
 
-* Signal Weighting Research
-* Context-Aware Signal Interpretation
-* Explainable Ranking
-* Cold-Start Credibility Models
-
----
-
-## Philosophy
-
+Philosophy
 TechShortsApp does not attempt to determine truth.
-
 Instead, it attempts to answer:
-
-> Given the available evidence, how confident should we be that this content is useful?
-
+Given the available evidence, how confident should we be that this content is useful?
 The goal is not certainty.
-
 The goal is better uncertainty management.
+Evidence over engagement. Confidence over certainty. Experiment over performance.
 
----
-
-## Documentation
-
+Documentation
 Documentation:
-
 https://docs.techshortsapp.com
-
 Website:
-
 https://www.techshortsapp.com
 
----
-
-## Contact
-
+Contact
 Email:
+gotechshortsapp@gmail.com
+Request an invitation by email. TechShortsApp is invite-only.
 
-[gotechshortsapp@gmail.com](mailto:gotechshortsapp@gmail.com)
-
----
-
-## License
-
+License
 MIT License
-
 Use, modify, and build upon the project with attribution.
 
----
-
 Built by developers, researchers, and curious learners exploring how credibility can be modeled under uncertainty.
+— Building Systems Under Uncertainty
