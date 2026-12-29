@@ -61,19 +61,26 @@ The ranking model is experimental and has not been empirically validated. Weight
 
 ### Short Technical Videos
 
-Technical educational content only, across 15 domains, maximum 180 seconds per video. Areas include:
+Technical educational content only, across 15 domains, maximum 180 seconds per video:
 
 * Software Engineering
 * Artificial Intelligence
 * Data Science
-* Cloud & DevOps
-* Cybersecurity
-* Robotics & Automation
-* Engineering Mathematics
 * Systems & Infrastructure
+* Cybersecurity
 * Hardware & Electronics
+* Robotics & Automation
+* Web & Mobile
+* Cloud & DevOps
+* Blockchain & Web3
+* Product & Startups
+* Engineering Math
+* Finance
+* Psychology
+* Computer Networking
 
 Registration is invite-only, with email-bound single-use invite codes. Request an invitation: gotechshortsapp@gmail.com
+
 
 ### Credibility-Oriented Ranking
 
